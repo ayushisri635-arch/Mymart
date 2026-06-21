@@ -1,40 +1,20 @@
 // import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import products from '../Data/products';
 
 export default function ProductCards() {
-  const cards = [
-    {
-      id: 1,
-      name: 'Premium Apple',
-      description: 'Fresh and juicy apples picked from trusted farms.',
-      amount: 120,
-      quantity: '1 kg',
-      image: 'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=700&q=80',
-    },
-    {
-      id: 2,
-      name: 'Organic Banana',
-      description: 'Naturally sweet bananas, perfect for daily nutrition.',
-      amount: 60,
-      quantity: '1 dozen',
-      image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80',
-    },
-    {
-      id: 3,
-      name: 'Fresh Orange',
-      description: 'Vitamin-rich oranges with bright citrus flavor.',
-      amount: 90,
-      quantity: '1 kg',
-      image: 'https://thf.bing.com/th/id/OIP.B7H13uM9TX623nmhopPwHwHaHD?w=198&h=189&c=7&r=0&o=7&cb=thfc1falcon2&dpr=1.3&pid=1.7&rm=3',
-    },
-    {
-      id: 4,
-      name: 'Green Grapes',
-      description: 'Crisp seedless grapes for snacks, juices, and salads.',
-      amount: 140,
-      quantity: '500 g',
-      image: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=700&q=80',
-    },
-  ];
+  const navigate = useNavigate();
+
+  const openProduct = (id) => {
+    navigate(`/product/${id}`);
+  };
+
+  const handleCardKeyDown = (event, id) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openProduct(id);
+    }
+  };
 
   return (
     <section className="bg-white px-6 py-14">
@@ -45,10 +25,16 @@ export default function ProductCards() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {cards.map((card) => (
-            <div key={card.id} className="overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          {products.map((card) => (
+            <div
+              key={card.id}
+              role="link"
+              tabIndex={0}
+              onClick={() => openProduct(card.id)}
+              onKeyDown={(event) => handleCardKeyDown(event, card.id)}
+              className="cursor-pointer overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+            >
               <img className="h-52 w-full object-cover" src={card.image} alt={card.name} />
-
               <div className="p-5">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="text-lg font-semibold text-gray-900">{card.name}</h3>
@@ -58,8 +44,11 @@ export default function ProductCards() {
                 <p className="mt-3 min-h-12 text-sm leading-6 text-gray-600">{card.description}</p>
 
                 <div className="mt-5 flex items-center justify-between">
-                  <p className="text-xl font-bold text-gray-900">₹{card.amount}</p>
-                  <button className="rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-700">
+                  <p className="text-xl font-bold text-gray-900">Rs. {card.amount}</p>
+                  <button
+                    onClick={(event) => event.stopPropagation()}
+                    className="rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-700"
+                  >
                     Add to Cart
                   </button>
                 </div>

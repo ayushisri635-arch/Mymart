@@ -1,24 +1,26 @@
 // import React from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Header from './Component/Header'
 import Home from './Pages/Home'
+import ProductDetails from './Pages/ProductDetails'
 
 export default function App() {
   return (
-    <div>
+    <>
       <Header/>
-      <Home/>
-
-      
-
-
-
-
-
-
-
-
-
-
-    </div>
+      <Routes>
+        <Route path="/" element={<Home/>}/>
+        <Route path="/product/:id" element={<ProductDetails/>}/>
+      </Routes>
+      </>
   )
 }
+
+
+
+
+
+
+
+
+    
