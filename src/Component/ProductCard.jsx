@@ -1,9 +1,11 @@
 // import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import products from '../Data/products';
+import useCart from '../hooks/usecart';
 
 export default function ProductCards() {
   const navigate = useNavigate();
+  const { addToCart } = useCart();
 
   const openProduct = (id) => {
     navigate(`/product/${id}`);
@@ -46,7 +48,11 @@ export default function ProductCards() {
                 <div className="mt-5 flex items-center justify-between">
                   <p className="text-xl font-bold text-gray-900">Rs. {card.amount}</p>
                   <button
-                    onClick={(event) => event.stopPropagation()}
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      addToCart(card);
+                    }}
                     className="rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-700"
                   >
                     Add to Cart

@@ -1,7 +1,7 @@
 // import React from 'react'
 import { Link, useParams } from 'react-router-dom';
-import products from '../data/products';
-import useCart from '../hooks/useCart';
+import products from '../Data/products';
+import useCart from '../hooks/usecart';
 
 export default function ProductDetails() {
   const { id } = useParams();
